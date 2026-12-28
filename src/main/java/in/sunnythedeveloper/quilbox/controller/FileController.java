@@ -24,10 +24,8 @@ public class FileController {
     private final FileService fileService;
 
     @PostMapping
-    public ResponseEntity<Object> upload(@RequestParam("file")MultipartFile file) {
-        if (file.isEmpty()) return ResponseEntity.badRequest().build();
+    public ResponseEntity<QuilFileMetadata> upload(@RequestParam("file")MultipartFile file) {
         QuilFileMetadata saved = fileService.save(file);
-        if (saved == null) return ResponseEntity.internalServerError().build();
         return ResponseEntity.created(URI.create("/api/v1/files/" + saved.id())).body(saved);
     }
 
@@ -39,7 +37,6 @@ public class FileController {
     @GetMapping("/{id}")
     public ResponseEntity<QuilFileMetadata> getMetadata(@PathVariable("id") UUID id) {
         QuilFileMetadata metadata = fileService.getById(id);
-        if (metadata == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(metadata);
     }
 
@@ -47,7 +44,6 @@ public class FileController {
     public ResponseEntity<StreamingResponseBody> download(@PathVariable("id") UUID id) {
         QuilFileDownload dl = fileService.
                 download(id);
-        if (dl == null || dl.in() == null) return ResponseEntity.notFound().build();
         StreamingResponseBody responseBody = out -> {
             try (InputStream in = dl.in()) {
                 in.transferTo(out);

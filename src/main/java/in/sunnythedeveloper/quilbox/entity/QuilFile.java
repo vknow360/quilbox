@@ -17,6 +17,7 @@ public class QuilFile {
 
     @Getter
     @Setter
+    @Column(nullable = false)
     private String filename;
 
     @Getter
@@ -26,12 +27,15 @@ public class QuilFile {
 
     @Getter
     @Setter
+    @Column(nullable = false)
     private Long contentSize;
 
     @Getter
     @Setter
+    @Column(nullable = false)
     private String contentType;
 
     @Getter
+    @Column(nullable = false)
     private Instant createdAt = Instant.now();
 }
